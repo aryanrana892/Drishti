@@ -20,9 +20,15 @@
  --glow:#df78bb;
 }
 
-*{margin:0;padding:0;box-sizing:border-box}
+*{
+ margin:0;
+ padding:0;
+ box-sizing:border-box;
+}
 
-html{scroll-behavior:smooth}
+html{
+ scroll-behavior:smooth;
+}
 
 body{
  background:var(--bg);
@@ -58,6 +64,7 @@ button{font:inherit}
 }
 
 .screen{
+ min-height:100vh;
  min-height:100svh;
  width:100%;
  display:none;
@@ -484,6 +491,9 @@ h2{font-size:clamp(29px,7vw,38px)}
  0 0 55px #d66ab922;
  overflow:hidden;
  position:relative;
+ display:flex;
+ align-items:center;
+ justify-content:center;
 }
 
 .photo-frame:before{
@@ -540,7 +550,7 @@ h2{font-size:clamp(29px,7vw,38px)}
 
 .replay:hover{background:#e7a7d422}
 
-/* RESPONSIVE */
+/* SMALL MOBILE */
 
 @media(max-width:380px){
  .screen{padding:14px 10px}
@@ -550,6 +560,171 @@ h2{font-size:clamp(29px,7vw,38px)}
  .orbit{width:155px;height:155px}
  .photo-frame{max-width:280px}
 }
+
+/* LAPTOP EXPERIENCE */
+
+@media(min-width:700px){
+
+ .screen{
+  min-height:100vh;
+  padding:45px 30px;
+ }
+
+ .card{
+  max-width:650px;
+  min-height:850px;
+  padding:55px 55px;
+  border-radius:28px;
+  box-shadow:
+   0 0 75px #d96cb535,
+   0 25px 80px #0007,
+   inset 0 0 40px #ffffff08;
+ }
+
+ h1{
+  font-size:58px;
+ }
+
+ h2{
+  font-size:45px;
+ }
+
+ .eyebrow{
+  font-size:12px;
+  letter-spacing:5px;
+  margin-bottom:30px;
+ }
+
+ .description{
+  font-size:15px;
+  line-height:2.1;
+  max-width:440px;
+ }
+
+ .action{
+  min-width:210px;
+  padding:16px 32px;
+  font-size:14px;
+ }
+
+ .chat-window{
+  max-width:440px;
+ }
+
+ .chat-top{
+  padding:16px;
+ }
+
+ .avatar{
+  width:45px;
+  height:45px;
+ }
+
+ .chat-person{
+  font-size:14px;
+ }
+
+ .online{
+  font-size:11px;
+ }
+
+ .bubble{
+  font-size:14px;
+  padding:15px 19px;
+ }
+
+ .letter{
+  max-width:460px;
+  padding:35px 32px;
+ }
+
+ .letter p{
+  font-size:24px;
+ }
+
+ .signature{
+  font-size:29px;
+ }
+
+ .orbit{
+  width:210px;
+  height:210px;
+ }
+
+ .orbit span{
+  font-size:68px;
+ }
+
+ .name{
+  font-size:55px;
+ }
+
+ .envelope{
+  width:290px;
+  height:185px;
+ }
+
+ .photo-frame{
+  max-width:370px;
+  width:100%;
+  aspect-ratio:9/16;
+  margin:30px auto;
+ }
+
+ .photo-caption{
+  font-size:34px;
+ }
+
+ .final-message{
+  max-width:430px;
+  font-size:15px;
+  line-height:2.1;
+ }
+
+ .final-names{
+  font-size:40px;
+ }
+
+ .footer{
+  font-size:10px;
+  letter-spacing:4px;
+ }
+}
+
+/* LARGE LAPTOP AND DESKTOP */
+
+@media(min-width:1100px){
+
+ .card{
+  max-width:700px;
+  padding:60px 65px;
+ }
+
+ .photo-frame{
+  max-width:390px;
+ }
+
+ h1{
+  font-size:62px;
+ }
+}
+
+/* SHORT LAPTOP SCREENS */
+
+@media(min-width:700px) and (max-height:800px){
+
+ .screen{
+  align-items:flex-start;
+ }
+
+ .card{
+  min-height:unset;
+  padding-top:42px;
+  padding-bottom:42px;
+ }
+}
+
+/* ACCESSIBILITY */
 
 @media(prefers-reduced-motion:reduce){
  *,*:before,*:after{
@@ -565,12 +740,16 @@ h2{font-size:clamp(29px,7vw,38px)}
 
 <div id="starField" aria-hidden="true"></div>
 
+<!-- PAGE 1 -->
+
 <section class="screen active" id="page1">
  <main class="card">
+
   <div class="eyebrow">A LITTLE SURPRISE FOR YOU</div>
   <div class="intro-heart">💗</div>
 
-  <h1>Something Special<br>
+  <h1>
+   Something Special<br>
    <span class="pink">For My Princess</span> ❤️
   </h1>
 
@@ -582,18 +761,26 @@ h2{font-size:clamp(29px,7vw,38px)}
    This little surprise is just for you.
   </p>
 
-  <div class="intro-tag">A small page, with warm wishes ♡</div>
+  <div class="intro-tag">
+   A small page, with warm wishes ♡
+  </div>
 
   <button class="action" onclick="nextPage(2)">
    Open Your Surprise ✨
   </button>
 
-  <div class="footer">MADE FOR A SPECIAL SMILE · 2027</div>
+  <div class="footer">
+   MADE FOR A SPECIAL SMILE · 2027
+  </div>
+
  </main>
 </section>
 
+<!-- PAGE 2 -->
+
 <section class="screen" id="page2">
  <main class="card">
+
   <div class="eyebrow">A MESSAGE FOR YOU</div>
   <div class="heart">💌</div>
 
@@ -601,6 +788,7 @@ h2{font-size:clamp(29px,7vw,38px)}
   <div class="divider"></div>
 
   <div class="chat-window">
+
    <div class="chat-top">
     <div class="avatar">❤</div>
     <div>
@@ -610,28 +798,49 @@ h2{font-size:clamp(29px,7vw,38px)}
    </div>
 
    <div class="chat-messages">
-    <div class="bubble">Hey Bab! How are you? ✨</div>
-    <div class="bubble sent">I have something special for you...</div>
-    <div class="bubble">A little surprise to make you smile. 💗</div>
-    <div class="bubble sent">Ready to open it? 🥹</div>
+    <div class="bubble">
+     Hey Bab! How are you? ✨
+    </div>
+
+    <div class="bubble sent">
+     I have something special for you...
+    </div>
+
+    <div class="bubble">
+     A little surprise to make you smile. 💗
+    </div>
+
+    <div class="bubble sent">
+     Ready to open it? 🥹
+    </div>
    </div>
 
-   <div class="chat-time">A little message, just for you ♡</div>
+   <div class="chat-time">
+    A little message, just for you ♡
+   </div>
+
   </div>
 
   <button class="action" onclick="nextPage(3)">
    Yes, Show Me 💗
   </button>
 
-  <div class="footer">02 · JUST FOR YOU</div>
+  <div class="footer">
+   02 · JUST FOR YOU
+  </div>
+
  </main>
 </section>
 
+<!-- PAGE 3 -->
+
 <section class="screen" id="page3">
  <main class="card">
+
   <div class="eyebrow">OPEN YOUR LITTLE SURPRISE</div>
 
-  <h2>Something is<br>
+  <h2>
+   Something is<br>
    <span class="pink">Waiting for You</span>
   </h2>
 
@@ -640,25 +849,40 @@ h2{font-size:clamp(29px,7vw,38px)}
   </p>
 
   <div class="envelope-wrap">
-   <div class="envelope" id="envelope"
-    onclick="openEnvelope()" role="button" tabindex="0"
+   <div class="envelope"
+    id="envelope"
+    onclick="openEnvelope()"
+    role="button"
+    tabindex="0"
     aria-label="Open the envelope">
+
     <div class="flap"></div>
     <div class="seal">❤</div>
+
    </div>
   </div>
 
-  <div class="script envelope-hint">Tap the envelope to open 💌</div>
-  <div class="footer">03 · A LITTLE SECRET</div>
+  <div class="script envelope-hint">
+   Tap the envelope to open 💌
+  </div>
+
+  <div class="footer">
+   03 · A LITTLE SECRET
+  </div>
+
  </main>
 </section>
 
+<!-- PAGE 4 -->
+
 <section class="screen" id="page4">
  <main class="card">
+
   <div class="eyebrow">A BRAND NEW BEGINNING</div>
   <div class="heart">🎆</div>
 
-  <h1>Happy New<br>
+  <h1>
+   Happy New<br>
    <span class="pink">Year 2027!</span>
   </h1>
 
@@ -673,25 +897,42 @@ h2{font-size:clamp(29px,7vw,38px)}
     Keep smiling, keep shining and never stop believing
     in the beautiful things waiting for you.
    </p>
-   <div class="signature">With warm wishes ♡</div>
+
+   <div class="signature">
+    With warm wishes ♡
+   </div>
   </div>
 
   <button class="action" onclick="nextPage(5)">
    A Little More →
   </button>
 
-  <div class="footer">04 · NEW YEAR WISHES</div>
+  <div class="footer">
+   04 · NEW YEAR WISHES
+  </div>
+
  </main>
 </section>
 
+<!-- PAGE 5 -->
+
 <section class="screen" id="page5">
  <main class="card">
-  <div class="eyebrow">TWO NAMES · ONE SPECIAL PAGE</div>
 
-  <div class="orbit"><span>💗</span></div>
+  <div class="eyebrow">
+   TWO NAMES · ONE SPECIAL PAGE
+  </div>
+
+  <div class="orbit">
+   <span>💗</span>
+  </div>
 
   <div class="name">Aryan</div>
-  <div style="font-size:35px;margin:12px 0">❤</div>
+
+  <div style="font-size:35px;margin:12px 0">
+   ❤
+  </div>
+
   <div class="name">Drishti</div>
 
   <div class="divider"></div>
@@ -705,23 +946,34 @@ h2{font-size:clamp(29px,7vw,38px)}
    One Last Surprise ✨
   </button>
 
-  <div class="footer">05 · A SPECIAL CONNECTION</div>
+  <div class="footer">
+   05 · A SPECIAL CONNECTION
+  </div>
+
  </main>
 </section>
 
+<!-- PAGE 6 -->
+
 <section class="screen" id="page6">
  <main class="card">
+
   <div class="eyebrow">THE FINAL SURPRISE</div>
 
-  <h2 class="pink">For You, Drishti ❤</h2>
+  <h2 class="pink">
+   For You, Drishti ❤
+  </h2>
 
   <div class="photo-frame">
-   <img src="./Drishti.png"
+   <img
+    src="./Drishti.png"
     alt="Drishti"
     onerror="showPhotoError(this)">
   </div>
 
-  <div class="photo-caption">Keep Smiling, Bab! ♡</div>
+  <div class="photo-caption">
+   Keep Smiling, Bab! ♡
+  </div>
 
   <p class="final-message">
    May your 2027 be filled with happiness,
@@ -730,13 +982,18 @@ h2{font-size:clamp(29px,7vw,38px)}
    Always believe in yourself and keep shining.
   </p>
 
-  <div class="final-names">Aryan ❤ Drishti</div>
+  <div class="final-names">
+   Aryan ❤ Drishti
+  </div>
 
   <button class="action replay" onclick="restartSurprise()">
    Replay Surprise ↻
   </button>
 
-  <div class="footer">MADE WITH WARM WISHES · 2027</div>
+  <div class="footer">
+   MADE WITH WARM WISHES · 2027
+  </div>
+
  </main>
 </section>
 
@@ -744,78 +1001,121 @@ h2{font-size:clamp(29px,7vw,38px)}
 "use strict";
 
 /* FLOATING STARS */
+
 (function createStars(){
+
  const field=document.getElementById("starField");
 
- for(let i=0;i<45;i++){
+ for(let i=0;i<65;i++){
+
   const star=document.createElement("span");
+
   star.className="star";
   star.style.left=(Math.random()*100)+"%";
   star.style.top=(Math.random()*100)+"%";
   star.style.animationDelay=(Math.random()*4)+"s";
   star.style.animationDuration=(2+Math.random()*4)+"s";
+
   field.appendChild(star);
  }
+
 })();
 
 /* PAGE NAVIGATION */
+
 function nextPage(number){
+
  const current=document.querySelector(".screen.active");
  const target=document.getElementById("page"+number);
 
  if(!target || current===target)return;
 
  if(current)current.classList.remove("active");
+
  target.classList.add("active");
 
- window.scrollTo({top:0,behavior:"smooth"});
+ window.scrollTo({
+  top:0,
+  behavior:"smooth"
+ });
+
 }
 
 /* ENVELOPE */
+
 let envelopeOpened=false;
 
 function openEnvelope(){
+
  if(envelopeOpened)return;
 
  envelopeOpened=true;
 
  const envelope=document.getElementById("envelope");
+
  envelope.classList.add("open");
 
  setTimeout(function(){
+
   nextPage(4);
+
   envelopeOpened=false;
   envelope.classList.remove("open");
+
  },1000);
+
 }
 
 /* KEYBOARD SUPPORT */
-document.getElementById("envelope").addEventListener("keydown",function(event){
- if(event.key==="Enter" || event.key===" "){
-  event.preventDefault();
-  openEnvelope();
- }
-});
 
-/* IMAGE ERROR HANDLING */
+document.getElementById("envelope").addEventListener(
+ "keydown",
+ function(event){
+
+  if(event.key==="Enter" || event.key===" "){
+
+   event.preventDefault();
+   openEnvelope();
+
+  }
+
+ }
+);
+
+/* PHOTO ERROR HANDLING */
+
 function showPhotoError(image){
+
  image.removeAttribute("src");
+
  image.alt="Photo not found. Please check that Drishti.png is beside index.html.";
+
  image.style.objectFit="contain";
  image.style.padding="20px";
+
 }
 
 /* RESTART */
+
 function restartSurprise(){
+
  envelopeOpened=false;
+
  document.getElementById("envelope").classList.remove("open");
 
  document.querySelectorAll(".screen").forEach(function(page){
+
   page.classList.remove("active");
+
  });
 
  document.getElementById("page1").classList.add("active");
- window.scrollTo({top:0,behavior:"smooth"});
+
+ window.scrollTo({
+  top:0,
+  behavior:"smooth"
+ });
+
 }
 </script>
 
