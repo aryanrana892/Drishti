@@ -4,212 +4,344 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#080610">
-<title>Something Special ❤️</title>
+<meta name="theme-color" content="#09070d">
+<title>For Drishti ❤️ | A Special New Year Surprise</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Poppins:wght@300;400;500;600&family=Caveat:wght@500;600;700&display=swap" rel="stylesheet">
 
 <style>
-@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Poppins:wght@300;400;500;600&family=Caveat:wght@500;600&display=swap');
+:root{
+ --bg:#09070d;
+ --pink:#f4afd8;
+ --light:#ffe0f1;
+ --muted:#c9bdcc;
+ --purple:#24142b;
+ --glow:#df78bb;
+}
 
-*{margin:0;padding:0;box-sizing:border-box}
+*{
+ margin:0;
+ padding:0;
+ box-sizing:border-box;
+}
+
+html{scroll-behavior:smooth}
 
 body{
- background:#080610;
+ background:var(--bg);
  color:white;
  font-family:Poppins,sans-serif;
  overflow-x:hidden;
+ min-height:100vh;
+}
+
+button{font:inherit}
+
+#starField{
+ position:fixed;
+ inset:0;
+ overflow:hidden;
+ pointer-events:none;
+ z-index:0;
+}
+
+.star{
+ position:absolute;
+ width:3px;
+ height:3px;
+ border-radius:50%;
+ background:#fff;
+ box-shadow:0 0 10px var(--pink);
+ animation:twinkle 3s ease-in-out infinite;
+}
+
+@keyframes twinkle{
+ 0%,100%{opacity:.2;transform:scale(.7)}
+ 50%{opacity:1;transform:scale(1.5)}
 }
 
 .screen{
- min-height:100vh;
+ min-height:100svh;
+ width:100%;
  display:none;
  justify-content:center;
  align-items:center;
- padding:22px;
+ padding:25px 16px;
  position:relative;
- overflow:hidden;
- background:radial-gradient(ellipse at center,#29132e,#100b19 55%,#07060c);
+ isolation:isolate;
+ background:
+ radial-gradient(ellipse at 50% 35%,#321b38 0%,#170e1d 48%,#09070d 100%);
 }
 
 .screen.active{
  display:flex;
- animation:fade .8s ease;
+ animation:screenIn .7s ease both;
 }
 
-@keyframes fade{
- from{opacity:0}
- to{opacity:1}
+@keyframes screenIn{
+ from{opacity:0;transform:translateY(12px)}
+ to{opacity:1;transform:translateY(0)}
 }
 
 .card{
  width:100%;
- max-width:440px;
- min-height:80vh;
+ max-width:460px;
+ min-height: min(780px,88svh);
+ padding:40px 25px;
  display:flex;
  flex-direction:column;
- align-items:center;
  justify-content:center;
+ align-items:center;
  text-align:center;
- padding:35px 23px;
- border:1px solid #e6a5d52c;
- border-radius:25px;
- background:linear-gradient(145deg,#201329e8,#0c0913ed);
- box-shadow:0 0 50px #d34bb522;
  position:relative;
- z-index:2;
+ z-index:1;
+ overflow:hidden;
+ border:1px solid #f2b7df38;
+ border-radius:24px;
+ background:linear-gradient(145deg,#21142beF,#100b17f5);
+ box-shadow:
+ 0 0 55px #d96cb51b,
+ inset 0 0 35px #ffffff05;
 }
 
-.small{
- font-size:11px;
- letter-spacing:4px;
- color:#e7b6d7;
- margin-bottom:28px;
-}
-
-h1,h2{
- font-family:'Playfair Display',serif;
- line-height:1.25;
-}
-
-h1{font-size:clamp(35px,9vw,48px)}
-h2{font-size:35px}
-
-.pink{
- color:#f5a9d7;
- text-shadow:0 0 18px #e65ebc,0 0 40px #e65ebc66;
-}
-
-p{
- color:#cbbdce;
- font-size:14px;
- line-height:1.9;
- margin-top:18px;
-}
-
-button{
- margin-top:30px;
- padding:14px 27px;
- border:1px solid #f0b5dd;
- border-radius:40px;
- background:linear-gradient(120deg,#f5b5dc,#bb72ae);
- color:#180b19;
- font-weight:600;
- font-family:Poppins;
- cursor:pointer;
- box-shadow:0 0 22px #e77cc966;
- transition:.3s;
-}
-
-button:hover{
- transform:scale(1.06);
- box-shadow:0 0 35px #e77cc9;
-}
-
-.heart{
- font-size:38px;
- margin-bottom:24px;
- animation:heartbeat 1.5s infinite;
-}
-
-@keyframes heartbeat{
- 50%{
-  transform:scale(1.25);
-  filter:drop-shadow(0 0 15px #ff5cba);
- }
-}
-
-.stars{
+.card:before{
+ content:"";
  position:absolute;
- width:4px;
- height:4px;
+ width:220px;
+ height:220px;
  border-radius:50%;
- background:#fff;
- box-shadow:0 0 12px #ffb7e8;
- animation:float 5s infinite ease-in-out;
+ background:#e77bc51a;
+ filter:blur(65px);
+ top:-100px;
+ right:-90px;
  pointer-events:none;
 }
 
-@keyframes float{
- 50%{transform:translateY(-40px);opacity:.3}
+.eyebrow{
+ font-size:10px;
+ letter-spacing:4px;
+ color:#e8b9d7;
+ margin-bottom:25px;
+ text-transform:uppercase;
 }
 
-.name{
- font-family:'Playfair Display',serif;
- font-size:clamp(32px,9vw,45px);
- color:#f6c4e5;
- text-shadow:0 0 12px #ee74bd,0 0 35px #e55ab8;
- animation:nameGlow 2s infinite alternate;
+h1,h2{
+ font-family:"Playfair Display",serif;
+ line-height:1.25;
+ font-weight:600;
 }
 
-@keyframes nameGlow{
- to{text-shadow:0 0 20px #ffb3e2,0 0 55px #ef66c2}
+h1{font-size:clamp(34px,8.5vw,49px)}
+h2{font-size:clamp(29px,7vw,38px)}
+
+.pink{
+ color:var(--pink);
+ text-shadow:0 0 15px #e65ebc88,0 0 35px #e65ebc33;
 }
 
-.line{
- width:100px;
- height:2px;
- background:linear-gradient(90deg,transparent,#f7a7d6,transparent);
- margin:23px auto;
- box-shadow:0 0 15px #f7a7d6;
+.description{
+ color:var(--muted);
+ font-size:13px;
+ line-height:2;
+ margin-top:18px;
+ max-width:340px;
 }
 
-.typing{
- font-size:24px;
- font-family:'Caveat',cursive;
- color:#f6c3e4;
- min-height:40px;
+.heart{
+ font-size:43px;
+ margin-bottom:23px;
+ animation:heartbeat 1.7s infinite;
+ filter:drop-shadow(0 0 12px #ff78c4);
 }
 
-.chat{
+@keyframes heartbeat{
+ 0%,100%{transform:scale(1)}
+ 15%{transform:scale(1.18)}
+ 30%{transform:scale(1)}
+ 45%{transform:scale(1.12)}
+}
+
+.divider{
+ width:105px;
+ height:1px;
+ margin:24px auto;
+ background:linear-gradient(90deg,transparent,var(--pink),transparent);
+ box-shadow:0 0 12px var(--pink);
+}
+
+.action{
+ margin-top:30px;
+ padding:14px 27px;
+ min-width:175px;
+ border:1px solid #f8c5e4;
+ border-radius:50px;
+ background:linear-gradient(120deg,#f6c2e1,#c77eae);
+ color:#211021;
+ font-weight:600;
+ font-size:13px;
+ cursor:pointer;
+ box-shadow:0 0 22px #e77cc955;
+ transition:transform .25s,box-shadow .25s;
+}
+
+.action:hover{
+ transform:translateY(-3px);
+ box-shadow:0 0 35px #e77cc9aa;
+}
+
+.action:active{transform:scale(.97)}
+
+.footer{
+ margin-top:30px;
+ color:#9e8ca5;
+ font-size:9px;
+ letter-spacing:3px;
+}
+
+.script{
+ font-family:Caveat,cursive;
+ color:var(--pink);
+ font-size:25px;
+}
+
+/* PAGE 1 */
+
+.intro-heart{
+ font-size:55px;
+ margin:12px 0 25px;
+ animation:heartbeat 1.7s infinite;
+}
+
+.intro-tag{
+ color:#c9a7c2;
+ font-size:12px;
+ letter-spacing:2px;
+ margin-top:14px;
+}
+
+/* PAGE 2 - CHAT */
+
+.chat-window{
  width:100%;
+ max-width:350px;
+ margin-top:28px;
  display:flex;
  flex-direction:column;
- gap:13px;
- margin-top:30px;
+ gap:14px;
+}
+
+.chat-top{
+ display:flex;
+ align-items:center;
+ gap:10px;
+ padding:12px;
+ border-radius:14px;
+ background:#ffffff0b;
+ border:1px solid #ffffff10;
  text-align:left;
 }
 
+.avatar{
+ width:37px;
+ height:37px;
+ display:grid;
+ place-items:center;
+ border-radius:50%;
+ background:linear-gradient(135deg,#f6c1df,#9c5c9d);
+ color:#251327;
+ font-size:18px;
+}
+
+.chat-person{
+ font-size:12px;
+ font-weight:600;
+}
+
+.online{
+ color:#a7d9a7;
+ font-size:9px;
+}
+
+.chat-messages{
+ display:flex;
+ flex-direction:column;
+ gap:12px;
+ padding:12px 0;
+}
+
 .bubble{
- background:#302039;
- padding:13px 16px;
- border-radius:16px;
- font-size:13px;
+ max-width:85%;
  width:fit-content;
- animation:slide .7s both;
+ text-align:left;
+ padding:13px 16px;
+ border-radius:17px 17px 17px 5px;
+ background:#35233e;
+ color:#f6eaf4;
+ font-size:12px;
+ line-height:1.7;
+ opacity:0;
+ animation:messageIn .6s ease forwards;
 }
 
 .bubble:nth-child(2){animation-delay:.7s}
 .bubble:nth-child(3){animation-delay:1.4s}
+.bubble:nth-child(4){animation-delay:2.1s}
 
-.right{
+.bubble.sent{
  align-self:flex-end;
- background:#b879a7;
- color:#1a101c;
+ border-radius:17px 17px 5px 17px;
+ background:linear-gradient(135deg,#d998c2,#a96d9e);
+ color:#211323;
 }
 
-@keyframes slide{
- from{opacity:0;transform:translateY(15px)}
+@keyframes messageIn{
+ from{opacity:0;transform:translateY(12px)}
  to{opacity:1;transform:translateY(0)}
 }
 
+.chat-time{
+ font-size:9px;
+ color:#aa9aae;
+ text-align:center;
+ margin-top:4px;
+}
+
+/* PAGE 3 - ENVELOPE */
+
+.envelope-wrap{
+ margin:45px auto 20px;
+ perspective:900px;
+}
+
 .envelope{
- width:240px;
- height:155px;
- margin:40px auto 15px;
+ width:min(250px,70vw);
+ height:160px;
  position:relative;
- background:#d9c6d7;
- border-radius:8px;
+ background:#d7b9d0;
+ border-radius:7px;
+ box-shadow:0 0 35px #d58cc477;
  cursor:pointer;
- box-shadow:0 0 35px #d58cc455;
+}
+
+.envelope:after{
+ content:"";
+ position:absolute;
+ inset:0;
+ background:linear-gradient(145deg,#b982ad,#e9d5e6);
+ clip-path:polygon(0 100%,50% 43%,100% 100%);
+ z-index:1;
 }
 
 .flap{
  position:absolute;
  inset:0;
- background:#f4e4f0;
- clip-path:polygon(0 0,100% 0,50% 60%);
+ background:#f4e5f0;
+ clip-path:polygon(0 0,100% 0,50% 62%);
  transform-origin:top;
- transition:transform .8s;
- z-index:2;
+ transition:transform .8s ease;
+ z-index:3;
 }
 
 .envelope.open .flap{
@@ -219,305 +351,465 @@ button:hover{
 .seal{
  position:absolute;
  left:50%;
- top:50%;
+ top:52%;
  transform:translate(-50%,-50%);
- width:44px;
- height:44px;
+ width:45px;
+ height:45px;
  border-radius:50%;
- background:#a54c83;
  display:grid;
  place-items:center;
- z-index:3;
+ background:#a34d82;
+ color:white;
  font-size:20px;
+ z-index:4;
+ box-shadow:0 0 15px #a34d82aa;
 }
 
-.letter{
- background:#eee2eb;
- color:#241a27;
- border-radius:8px;
- padding:24px 20px;
- margin-top:25px;
- box-shadow:0 10px 35px #0008;
-}
-
-.letter p{
- color:#392b3b;
- font:18px/1.8 Caveat,cursive;
- margin:0;
-}
-
-.signature{
- text-align:right;
- font:24px Caveat,cursive;
- color:#9b507f;
+.envelope-hint{
  margin-top:12px;
 }
 
+/* PAGE 4 - LETTER */
+
+.letter{
+ width:100%;
+ max-width:355px;
+ margin-top:25px;
+ padding:27px 22px;
+ border:1px solid #ffffff55;
+ border-radius:5px;
+ background:linear-gradient(145deg,#f4e6f0,#d9c2d8);
+ color:#302035;
+ box-shadow:0 15px 40px #0006;
+ position:relative;
+}
+
+.letter:before{
+ content:"✦";
+ position:absolute;
+ top:10px;
+ right:14px;
+ color:#a65c8d;
+}
+
+.letter p{
+ color:#392a3e;
+ font-family:Caveat,cursive;
+ font-size:20px;
+ line-height:1.65;
+ text-align:left;
+}
+
+.signature{
+ font-family:Caveat,cursive;
+ color:#99517e;
+ font-size:25px;
+ text-align:right;
+ margin-top:15px;
+}
+
+/* PAGE 5 - NAMES */
+
 .orbit{
- width:200px;
- height:200px;
+ width:180px;
+ height:180px;
+ margin:25px auto 30px;
+ border:1px solid #efb2df;
  border-radius:50%;
- border:2px solid #e6a3da;
- box-shadow:0 0 25px #e36acb,inset 0 0 25px #e36acb55;
- margin:35px auto;
  display:grid;
  place-items:center;
- animation:spin 12s linear infinite;
+ position:relative;
+ box-shadow:0 0 28px #e36acb66,inset 0 0 28px #e36acb22;
+ animation:orbitGlow 3s ease-in-out infinite alternate;
+}
+
+.orbit:before,.orbit:after{
+ content:"";
+ position:absolute;
+ border:1px solid #e8a5d655;
+ border-radius:50%;
+ inset:12px;
+ transform:rotate(35deg) scaleX(1.5);
+}
+
+.orbit:after{
+ inset:-8px;
+ transform:rotate(-35deg) scaleX(1.35);
 }
 
 .orbit span{
- font-size:65px;
- animation:spin 12s linear infinite reverse;
+ font-size:58px;
+ animation:heartbeat 1.8s infinite;
 }
 
-@keyframes spin{
- to{transform:rotate(360deg)}
+@keyframes orbitGlow{
+ to{box-shadow:0 0 45px #e36acb99,inset 0 0 35px #e36acb44}
 }
 
-/* FINAL PHOTO - FULL IMAGE VISIBLE */
+.name{
+ font-family:"Playfair Display",serif;
+ font-size:clamp(34px,9vw,47px);
+ color:#f6c4e5;
+ text-shadow:0 0 14px #ee74bd,0 0 35px #e55ab866;
+ animation:nameGlow 2s infinite alternate;
+}
 
-.photo{
+@keyframes nameGlow{
+ to{text-shadow:0 0 20px #ffb3e2,0 0 55px #ef66c2}
+}
+
+/* PAGE 6 - PHOTO */
+
+.photo-frame{
  width:100%;
- max-width:270px;
- aspect-ratio:9 / 16;
- height:auto;
+ max-width:285px;
+ aspect-ratio:3/4;
  padding:7px;
- border:1px solid #eab7dc;
- border-radius:12px;
+ margin:25px auto;
+ border:1px solid #edb6dd;
+ border-radius:13px;
  background:#ffffff0c;
  box-shadow:0 0 35px #d66ab955;
- margin:25px auto;
  overflow:hidden;
+ position:relative;
 }
 
-.photo img{
- display:block;
+.photo-frame img{
  width:100%;
  height:100%;
+ display:block;
  object-fit:contain;
  object-position:center;
  border-radius:7px;
  filter:grayscale(100%);
+ background:#17101b;
 }
 
-.footer{
- margin-top:30px;
- font-size:10px;
- letter-spacing:3px;
- color:#a99bad;
+.photo-caption{
+ margin-top:4px;
+ font-family:Caveat,cursive;
+ font-size:27px;
+ color:var(--pink);
 }
+
+.final-message{
+ max-width:330px;
+ color:#d0c2d2;
+ font-size:13px;
+ line-height:2;
+ margin-top:18px;
+}
+
+.final-names{
+ font-family:"Playfair Display",serif;
+ font-size:clamp(25px,7vw,34px);
+ color:#f7c2e2;
+ margin-top:23px;
+ text-shadow:0 0 18px #e65ebc88;
+}
+
+.replay{
+ background:transparent;
+ color:#f5c4e2;
+ border:1px solid #e7a7d4;
+ box-shadow:none;
+}
+
+.replay:hover{
+ background:#e7a7d422;
+}
+
+/* SMALL SCREENS */
 
 @media(max-width:380px){
- .card{padding:28px 17px}
- .photo{max-width:235px}
- .orbit{width:170px;height:170px}
+ .screen{padding:14px 10px}
+ .card{padding:32px 17px;min-height:85svh}
+ .letter{padding:23px 17px}
+ .letter p{font-size:18px}
+ .orbit{width:155px;height:155px}
+ .photo-frame{max-width:250px}
+}
+
+@media(prefers-reduced-motion:reduce){
+ *,*:before,*:after{
+  animation-duration:.01ms!important;
+  animation-iteration-count:1!important;
+  scroll-behavior:auto!important;
+ }
 }
 </style>
 </head>
 
 <body>
 
-<!-- FLOATING STARS -->
-<div id="stars"></div>
+<div id="starField" aria-hidden="true"></div>
 
 <!-- PAGE 1 -->
 <section class="screen active" id="page1">
-<div class="card">
-<div class="small">A LITTLE SURPRISE FOR YOU</div>
-<div class="heart">💗</div>
+ <main class="card">
+  <div class="eyebrow">A LITTLE SURPRISE FOR YOU</div>
+  <div class="intro-heart">💗</div>
 
-<h1>Something Special<br>
-<span class="pink">For My Princess</span> ❤️</h1>
+  <h1>
+   Something Special<br>
+   <span class="pink">For My Princess</span> ❤️
+  </h1>
 
-<div class="line"></div>
+  <div class="divider"></div>
 
-<p>
-Some surprises are not ordinary.<br>
-They are made to bring a beautiful smile.
-</p>
+  <p class="description">
+   Some moments are special.<br>
+   Some people make them unforgettable.<br>
+   This little surprise is just for you.
+  </p>
 
-<button onclick="next(2)">Let's Begin ✨</button>
-<div class="footer">A SPECIAL MOMENT · 2027</div>
-</div>
+  <div class="intro-tag">A small page, with warm wishes ♡</div>
+
+  <button class="action" onclick="nextPage(2)">
+   Open Your Surprise ✨
+  </button>
+
+  <div class="footer">MADE FOR A SPECIAL SMILE · 2027</div>
+ </main>
 </section>
 
 <!-- PAGE 2 -->
 <section class="screen" id="page2">
-<div class="card">
+ <main class="card">
+  <div class="eyebrow">A MESSAGE FOR YOU</div>
+  <div class="heart">💌</div>
 
-<div class="small">A MESSAGE FOR YOU</div>
-<div class="heart">💌</div>
+  <h1 class="pink">Hey Bab ❤</h1>
+  <div class="divider"></div>
 
-<h1 class="pink">Hey Bab ❤</h1>
-<div class="line"></div>
+  <div class="chat-window">
+   <div class="chat-top">
+    <div class="avatar">❤</div>
+    <div>
+     <div class="chat-person">A Special Message</div>
+     <div class="online">● A little surprise is here</div>
+    </div>
+   </div>
 
-<div class="chat">
-<div class="bubble">Hey Bab! ✨</div>
-<div class="bubble right">I have something special for you...</div>
-<div class="bubble">A little New Year surprise! 💗</div>
-</div>
+   <div class="chat-messages">
+    <div class="bubble">Hey Bab! How are you? ✨</div>
+    <div class="bubble sent">I have something special for you...</div>
+    <div class="bubble">A little surprise to make you smile. 💗</div>
+    <div class="bubble sent">Ready to open it? 🥹</div>
+   </div>
 
-<p class="typing" id="typing"></p>
+   <div class="chat-time">A little message, just for you ♡</div>
+  </div>
 
-<button onclick="next(3)">Continue →</button>
-<div class="footer">02 · JUST FOR YOU</div>
-</div>
+  <button class="action" onclick="nextPage(3)">
+   Yes, Show Me 💗
+  </button>
+
+  <div class="footer">02 · JUST FOR YOU</div>
+ </main>
 </section>
 
 <!-- PAGE 3 -->
 <section class="screen" id="page3">
-<div class="card">
+ <main class="card">
+  <div class="eyebrow">OPEN YOUR LITTLE SURPRISE</div>
 
-<div class="small">OPEN YOUR LITTLE SURPRISE</div>
+  <h2>
+   Something is<br>
+   <span class="pink">Waiting for You</span>
+  </h2>
 
-<h2>Something is<br>
-<span class="pink">Waiting for You</span></h2>
+  <p class="description">
+   A little envelope, carrying a special New Year wish.
+  </p>
 
-<p>There is a little message inside.</p>
+  <div class="envelope-wrap">
+   <div class="envelope" id="envelope" onclick="openEnvelope()" role="button" tabindex="0" aria-label="Open the envelope">
+    <div class="flap"></div>
+    <div class="seal">❤</div>
+   </div>
+  </div>
 
-<div class="envelope" id="env" onclick="openEnvelope()">
-<div class="flap"></div>
-<div class="seal">❤</div>
-</div>
+  <div class="script envelope-hint">Tap the envelope to open 💌</div>
 
-<div class="typing">Tap to open 💌</div>
-<div class="footer">03 · A LITTLE SECRET</div>
-
-</div>
+  <div class="footer">03 · A LITTLE SECRET</div>
+ </main>
 </section>
 
 <!-- PAGE 4 -->
 <section class="screen" id="page4">
-<div class="card">
+ <main class="card">
+  <div class="eyebrow">A BRAND NEW BEGINNING</div>
+  <div class="heart">🎆</div>
 
-<div class="small">A BRAND NEW BEGINNING</div>
-<div class="heart">🎆</div>
+  <h1>
+   Happy New<br>
+   <span class="pink">Year 2027!</span>
+  </h1>
 
-<h1>Happy New<br>
-<span class="pink">Year 2027!</span></h1>
+  <div class="divider"></div>
 
-<div class="line"></div>
+  <div class="letter">
+   <p>
+    May this new year bring you endless reasons to smile,
+    beautiful memories, peaceful days and wonderful
+    opportunities. May your dreams come closer and
+    every day bring something good into your life.
+    Keep smiling, keep shining and never stop believing
+    in the beautiful things waiting for you.
+   </p>
+   <div class="signature">With warm wishes ♡</div>
+  </div>
 
-<div class="letter">
-<p>
-May this new year bring you endless reasons to smile,
-beautiful memories, peaceful days and wonderful
-opportunities. May your dreams come closer and
-every day bring something good into your life.
-Keep smiling and keep shining. Wishing you
-happiness, success and lots of blessings!
-</p>
-<div class="signature">Best wishes ♡</div>
-</div>
+  <button class="action" onclick="nextPage(5)">
+   A Little More → 
+  </button>
 
-<button onclick="next(5)">A Little More →</button>
-<div class="footer">04 · NEW YEAR WISHES</div>
-
-</div>
+  <div class="footer">04 · NEW YEAR WISHES</div>
+ </main>
 </section>
 
 <!-- PAGE 5 -->
 <section class="screen" id="page5">
-<div class="card">
+ <main class="card">
+  <div class="eyebrow">TWO NAMES · ONE SPECIAL PAGE</div>
 
-<div class="small">TWO NAMES · ONE SPECIAL PAGE</div>
+  <div class="orbit">
+   <span>💗</span>
+  </div>
 
-<div class="orbit"><span>💗</span></div>
+  <div class="name">Aryan</div>
+  <div style="font-size:35px;margin:12px 0">❤</div>
+  <div class="name">Drishti</div>
 
-<div class="name">Aryan</div>
-<div style="font-size:35px;margin:12px">❤</div>
-<div class="name">Drishti</div>
+  <div class="divider"></div>
 
-<div class="line"></div>
+  <p class="description">
+   A little page made with care,<br>
+   carrying a beautiful wish for the year ahead.
+  </p>
 
-<p>
-A special New Year wish,<br>
-with warm thoughts and good vibes.
-</p>
+  <button class="action" onclick="nextPage(6)">
+   One Last Surprise ✨
+  </button>
 
-<button onclick="next(6)">One Last Surprise ✨</button>
-
-<div class="footer">05 · A SPECIAL CONNECTION</div>
-
-</div>
+  <div class="footer">05 · A SPECIAL CONNECTION</div>
+ </main>
 </section>
 
 <!-- PAGE 6 -->
 <section class="screen" id="page6">
-<div class="card">
+ <main class="card">
+  <div class="eyebrow">THE FINAL SURPRISE</div>
 
-<div class="small">THE FINAL SURPRISE</div>
+  <h2 class="pink">For You, Drishti ❤</h2>
 
-<h2 class="pink">For You, Drishti ❤</h2>
+  <div class="photo-frame">
+   <img
+    src="./Drishti.png"
+    alt="Drishti"
+    onerror="showPhotoError(this)"
+   >
+  </div>
 
-<div class="photo">
-<img src="./Drishti.png"
-alt="Drishti"
-onerror="this.alt='Photo could not be loaded. Check that Drishti.png is in the repository root.'">
-</div>
+  <div class="photo-caption">Keep Smiling, Bab! ♡</div>
 
-<div class="typing">Keep Smiling, Bab! ♡</div>
+  <p class="final-message">
+   May your 2027 be filled with happiness,
+   beautiful moments, peaceful days and
+   countless reasons to smile.
+   Always believe in yourself and keep shining.
+  </p>
 
-<p>
-May your 2027 be filled with happiness,
-beautiful moments and countless reasons to smile.
-</p>
+  <div class="final-names">Aryan ❤ Drishti</div>
 
-<div class="name" style="font-size:27px;margin-top:20px">
-Aryan ❤ Drishti
-</div>
+  <button class="action replay" onclick="restartSurprise()">
+   Replay Surprise ↻
+  </button>
 
-<button onclick="location.reload()">Replay Surprise ↻</button>
-
-<div class="footer">MADE WITH BEST WISHES · 2027</div>
-
-</div>
+  <div class="footer">MADE WITH WARM WISHES · 2027</div>
+ </main>
 </section>
 
 <script>
+"use strict";
 
-// FLOATING STARS
-for(let i=0;i<35;i++){
- let s=document.createElement('div');
- s.className='stars';
- s.style.left=Math.random()*100+'%';
- s.style.top=Math.random()*100+'%';
- s.style.animationDelay=Math.random()*5+'s';
- document.body.appendChild(s);
-}
+/* CREATE FLOATING STARS */
+(function createStars(){
+ const field=document.getElementById("starField");
+ const total=42;
 
-// PAGE NAVIGATION
-function next(n){
- document.querySelectorAll('.screen').forEach(x=>{
-  x.classList.remove('active');
- });
- document.getElementById('page'+n).classList.add('active');
- window.scrollTo(0,0);
-}
-
-// ENVELOPE
-function openEnvelope(){
- let env=document.getElementById('env');
- env.classList.add('open');
- setTimeout(()=>next(4),900);
-}
-
-// TYPING EFFECT
-let message="A new year, a new beginning... ✨";
-let i=0;
-
-function type(){
- let target=document.getElementById('typing');
-
- if(target && i<message.length){
-  target.innerHTML+=message.charAt(i);
-  i++;
-  setTimeout(type,70);
+ for(let i=0;i<total;i++){
+  const star=document.createElement("span");
+  star.className="star";
+  star.style.left=(Math.random()*100)+"%";
+  star.style.top=(Math.random()*100)+"%";
+  star.style.animationDelay=(Math.random()*4)+"s";
+  star.style.animationDuration=(2+Math.random()*4)+"s";
+  field.appendChild(star);
  }
+})();
+
+/* PAGE NAVIGATION */
+function nextPage(number){
+ const current=document.querySelector(".screen.active");
+ const target=document.getElementById("page"+number);
+
+ if(!target || current===target) return;
+
+ if(current) current.classList.remove("active");
+ target.classList.add("active");
+
+ window.scrollTo({top:0,behavior:"smooth"});
 }
 
-type();
+/* ENVELOPE ANIMATION */
+let envelopeOpened=false;
 
+function openEnvelope(){
+ if(envelopeOpened) return;
+
+ envelopeOpened=true;
+
+ const envelope=document.getElementById("envelope");
+ envelope.classList.add("open");
+
+ setTimeout(function(){
+  nextPage(4);
+  envelopeOpened=false;
+  envelope.classList.remove("open");
+ },1000);
+}
+
+/* KEYBOARD SUPPORT FOR ENVELOPE */
+document.getElementById("envelope").addEventListener("keydown",function(event){
+ if(event.key==="Enter" || event.key===" "){
+  event.preventDefault();
+  openEnvelope();
+ }
+});
+
+/* PHOTO ERROR MESSAGE */
+function showPhotoError(image){
+ image.removeAttribute("src");
+ image.alt="Photo not found. Please upload Drishti.png beside index.html.";
+ image.style.objectFit="contain";
+ image.style.padding="20px";
+ image.style.color="#f5c4e2";
+}
+
+/* RESTART */
+function restartSurprise(){
+ envelopeOpened=false;
+ document.getElementById("envelope").classList.remove("open");
+
+ document.querySelectorAll(".screen").forEach(function(page){
+  page.classList.remove("active");
+ });
+
+ document.getElementById("page1").classList.add("active");
+ window.scrollTo({top:0,behavior:"smooth"});
+}
 </script>
 
 </body>
