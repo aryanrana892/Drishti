@@ -17,15 +17,10 @@
  --pink:#f4afd8;
  --light:#ffe0f1;
  --muted:#c9bdcc;
- --purple:#24142b;
  --glow:#df78bb;
 }
 
-*{
- margin:0;
- padding:0;
- box-sizing:border-box;
-}
+*{margin:0;padding:0;box-sizing:border-box}
 
 html{scroll-behavior:smooth}
 
@@ -52,8 +47,8 @@ button{font:inherit}
  width:3px;
  height:3px;
  border-radius:50%;
- background:#fff;
- box-shadow:0 0 10px var(--pink);
+ background:white;
+ box-shadow:0 0 12px var(--pink);
  animation:twinkle 3s ease-in-out infinite;
 }
 
@@ -88,7 +83,7 @@ button{font:inherit}
 .card{
  width:100%;
  max-width:460px;
- min-height: min(780px,88svh);
+ min-height:min(780px,88svh);
  padding:40px 25px;
  display:flex;
  flex-direction:column;
@@ -99,23 +94,36 @@ button{font:inherit}
  z-index:1;
  overflow:hidden;
  border:1px solid #f2b7df38;
- border-radius:24px;
- background:linear-gradient(145deg,#21142beF,#100b17f5);
+ border-radius:25px;
+ background:linear-gradient(145deg,#21142bef,#100b17f5);
  box-shadow:
- 0 0 55px #d96cb51b,
+ 0 0 55px #d96cb526,
  inset 0 0 35px #ffffff05;
 }
 
 .card:before{
  content:"";
  position:absolute;
- width:220px;
- height:220px;
+ width:230px;
+ height:230px;
  border-radius:50%;
- background:#e77bc51a;
+ background:#e77bc51c;
  filter:blur(65px);
- top:-100px;
- right:-90px;
+ top:-110px;
+ right:-100px;
+ pointer-events:none;
+}
+
+.card:after{
+ content:"";
+ position:absolute;
+ width:180px;
+ height:180px;
+ border-radius:50%;
+ background:#9b5bb51a;
+ filter:blur(65px);
+ bottom:-100px;
+ left:-90px;
  pointer-events:none;
 }
 
@@ -184,6 +192,8 @@ h2{font-size:clamp(29px,7vw,38px)}
  cursor:pointer;
  box-shadow:0 0 22px #e77cc955;
  transition:transform .25s,box-shadow .25s;
+ position:relative;
+ z-index:2;
 }
 
 .action:hover{
@@ -206,7 +216,7 @@ h2{font-size:clamp(29px,7vw,38px)}
  font-size:25px;
 }
 
-/* PAGE 1 */
+/* INTRO */
 
 .intro-heart{
  font-size:55px;
@@ -221,7 +231,7 @@ h2{font-size:clamp(29px,7vw,38px)}
  margin-top:14px;
 }
 
-/* PAGE 2 - CHAT */
+/* CHAT */
 
 .chat-window{
  width:100%;
@@ -239,7 +249,7 @@ h2{font-size:clamp(29px,7vw,38px)}
  padding:12px;
  border-radius:14px;
  background:#ffffff0b;
- border:1px solid #ffffff10;
+ border:1px solid #ffffff18;
  text-align:left;
 }
 
@@ -252,6 +262,7 @@ h2{font-size:clamp(29px,7vw,38px)}
  background:linear-gradient(135deg,#f6c1df,#9c5c9d);
  color:#251327;
  font-size:18px;
+ box-shadow:0 0 15px #e77cc955;
 }
 
 .chat-person{
@@ -283,6 +294,7 @@ h2{font-size:clamp(29px,7vw,38px)}
  line-height:1.7;
  opacity:0;
  animation:messageIn .6s ease forwards;
+ box-shadow:0 5px 15px #0002;
 }
 
 .bubble:nth-child(2){animation-delay:.7s}
@@ -292,7 +304,7 @@ h2{font-size:clamp(29px,7vw,38px)}
 .bubble.sent{
  align-self:flex-end;
  border-radius:17px 17px 5px 17px;
- background:linear-gradient(135deg,#d998c2,#a96d9e);
+ background:linear-gradient(135deg,#e7add0,#a96d9e);
  color:#211323;
 }
 
@@ -308,7 +320,7 @@ h2{font-size:clamp(29px,7vw,38px)}
  margin-top:4px;
 }
 
-/* PAGE 3 - ENVELOPE */
+/* ENVELOPE */
 
 .envelope-wrap{
  margin:45px auto 20px;
@@ -365,19 +377,17 @@ h2{font-size:clamp(29px,7vw,38px)}
  box-shadow:0 0 15px #a34d82aa;
 }
 
-.envelope-hint{
- margin-top:12px;
-}
+.envelope-hint{margin-top:12px}
 
-/* PAGE 4 - LETTER */
+/* LETTER */
 
 .letter{
  width:100%;
  max-width:355px;
  margin-top:25px;
  padding:27px 22px;
- border:1px solid #ffffff55;
- border-radius:5px;
+ border:1px solid #ffffff66;
+ border-radius:8px;
  background:linear-gradient(145deg,#f4e6f0,#d9c2d8);
  color:#302035;
  box-shadow:0 15px 40px #0006;
@@ -408,7 +418,7 @@ h2{font-size:clamp(29px,7vw,38px)}
  margin-top:15px;
 }
 
-/* PAGE 5 - NAMES */
+/* NAMES */
 
 .orbit{
  width:180px;
@@ -458,20 +468,32 @@ h2{font-size:clamp(29px,7vw,38px)}
  to{text-shadow:0 0 20px #ffb3e2,0 0 55px #ef66c2}
 }
 
-/* PAGE 6 - PHOTO */
+/* FINAL PHOTO */
 
 .photo-frame{
  width:100%;
- max-width:285px;
- aspect-ratio:3/4;
- padding:7px;
+ max-width:310px;
+ aspect-ratio:9/16;
+ padding:6px;
  margin:25px auto;
  border:1px solid #edb6dd;
- border-radius:13px;
+ border-radius:15px;
  background:#ffffff0c;
- box-shadow:0 0 35px #d66ab955;
+ box-shadow:
+ 0 0 25px #d66ab955,
+ 0 0 55px #d66ab922;
  overflow:hidden;
  position:relative;
+}
+
+.photo-frame:before{
+ content:"";
+ position:absolute;
+ inset:0;
+ border-radius:15px;
+ pointer-events:none;
+ box-shadow:inset 0 0 18px #f6b9e455;
+ z-index:1;
 }
 
 .photo-frame img{
@@ -480,7 +502,7 @@ h2{font-size:clamp(29px,7vw,38px)}
  display:block;
  object-fit:contain;
  object-position:center;
- border-radius:7px;
+ border-radius:9px;
  filter:grayscale(100%);
  background:#17101b;
 }
@@ -488,8 +510,9 @@ h2{font-size:clamp(29px,7vw,38px)}
 .photo-caption{
  margin-top:4px;
  font-family:Caveat,cursive;
- font-size:27px;
+ font-size:28px;
  color:var(--pink);
+ text-shadow:0 0 15px #e77cc966;
 }
 
 .final-message{
@@ -515,11 +538,9 @@ h2{font-size:clamp(29px,7vw,38px)}
  box-shadow:none;
 }
 
-.replay:hover{
- background:#e7a7d422;
-}
+.replay:hover{background:#e7a7d422}
 
-/* SMALL SCREENS */
+/* RESPONSIVE */
 
 @media(max-width:380px){
  .screen{padding:14px 10px}
@@ -527,7 +548,7 @@ h2{font-size:clamp(29px,7vw,38px)}
  .letter{padding:23px 17px}
  .letter p{font-size:18px}
  .orbit{width:155px;height:155px}
- .photo-frame{max-width:250px}
+ .photo-frame{max-width:280px}
 }
 
 @media(prefers-reduced-motion:reduce){
@@ -544,14 +565,12 @@ h2{font-size:clamp(29px,7vw,38px)}
 
 <div id="starField" aria-hidden="true"></div>
 
-<!-- PAGE 1 -->
 <section class="screen active" id="page1">
  <main class="card">
   <div class="eyebrow">A LITTLE SURPRISE FOR YOU</div>
   <div class="intro-heart">💗</div>
 
-  <h1>
-   Something Special<br>
+  <h1>Something Special<br>
    <span class="pink">For My Princess</span> ❤️
   </h1>
 
@@ -573,7 +592,6 @@ h2{font-size:clamp(29px,7vw,38px)}
  </main>
 </section>
 
-<!-- PAGE 2 -->
 <section class="screen" id="page2">
  <main class="card">
   <div class="eyebrow">A MESSAGE FOR YOU</div>
@@ -609,13 +627,11 @@ h2{font-size:clamp(29px,7vw,38px)}
  </main>
 </section>
 
-<!-- PAGE 3 -->
 <section class="screen" id="page3">
  <main class="card">
   <div class="eyebrow">OPEN YOUR LITTLE SURPRISE</div>
 
-  <h2>
-   Something is<br>
+  <h2>Something is<br>
    <span class="pink">Waiting for You</span>
   </h2>
 
@@ -624,26 +640,25 @@ h2{font-size:clamp(29px,7vw,38px)}
   </p>
 
   <div class="envelope-wrap">
-   <div class="envelope" id="envelope" onclick="openEnvelope()" role="button" tabindex="0" aria-label="Open the envelope">
+   <div class="envelope" id="envelope"
+    onclick="openEnvelope()" role="button" tabindex="0"
+    aria-label="Open the envelope">
     <div class="flap"></div>
     <div class="seal">❤</div>
    </div>
   </div>
 
   <div class="script envelope-hint">Tap the envelope to open 💌</div>
-
   <div class="footer">03 · A LITTLE SECRET</div>
  </main>
 </section>
 
-<!-- PAGE 4 -->
 <section class="screen" id="page4">
  <main class="card">
   <div class="eyebrow">A BRAND NEW BEGINNING</div>
   <div class="heart">🎆</div>
 
-  <h1>
-   Happy New<br>
+  <h1>Happy New<br>
    <span class="pink">Year 2027!</span>
   </h1>
 
@@ -662,21 +677,18 @@ h2{font-size:clamp(29px,7vw,38px)}
   </div>
 
   <button class="action" onclick="nextPage(5)">
-   A Little More → 
+   A Little More →
   </button>
 
   <div class="footer">04 · NEW YEAR WISHES</div>
  </main>
 </section>
 
-<!-- PAGE 5 -->
 <section class="screen" id="page5">
  <main class="card">
   <div class="eyebrow">TWO NAMES · ONE SPECIAL PAGE</div>
 
-  <div class="orbit">
-   <span>💗</span>
-  </div>
+  <div class="orbit"><span>💗</span></div>
 
   <div class="name">Aryan</div>
   <div style="font-size:35px;margin:12px 0">❤</div>
@@ -697,7 +709,6 @@ h2{font-size:clamp(29px,7vw,38px)}
  </main>
 </section>
 
-<!-- PAGE 6 -->
 <section class="screen" id="page6">
  <main class="card">
   <div class="eyebrow">THE FINAL SURPRISE</div>
@@ -705,11 +716,9 @@ h2{font-size:clamp(29px,7vw,38px)}
   <h2 class="pink">For You, Drishti ❤</h2>
 
   <div class="photo-frame">
-   <img
-    src="./Drishti.png"
+   <img src="./Drishti.png"
     alt="Drishti"
-    onerror="showPhotoError(this)"
-   >
+    onerror="showPhotoError(this)">
   </div>
 
   <div class="photo-caption">Keep Smiling, Bab! ♡</div>
@@ -734,12 +743,11 @@ h2{font-size:clamp(29px,7vw,38px)}
 <script>
 "use strict";
 
-/* CREATE FLOATING STARS */
+/* FLOATING STARS */
 (function createStars(){
  const field=document.getElementById("starField");
- const total=42;
 
- for(let i=0;i<total;i++){
+ for(let i=0;i<45;i++){
   const star=document.createElement("span");
   star.className="star";
   star.style.left=(Math.random()*100)+"%";
@@ -755,19 +763,19 @@ function nextPage(number){
  const current=document.querySelector(".screen.active");
  const target=document.getElementById("page"+number);
 
- if(!target || current===target) return;
+ if(!target || current===target)return;
 
- if(current) current.classList.remove("active");
+ if(current)current.classList.remove("active");
  target.classList.add("active");
 
  window.scrollTo({top:0,behavior:"smooth"});
 }
 
-/* ENVELOPE ANIMATION */
+/* ENVELOPE */
 let envelopeOpened=false;
 
 function openEnvelope(){
- if(envelopeOpened) return;
+ if(envelopeOpened)return;
 
  envelopeOpened=true;
 
@@ -781,7 +789,7 @@ function openEnvelope(){
  },1000);
 }
 
-/* KEYBOARD SUPPORT FOR ENVELOPE */
+/* KEYBOARD SUPPORT */
 document.getElementById("envelope").addEventListener("keydown",function(event){
  if(event.key==="Enter" || event.key===" "){
   event.preventDefault();
@@ -789,13 +797,12 @@ document.getElementById("envelope").addEventListener("keydown",function(event){
  }
 });
 
-/* PHOTO ERROR MESSAGE */
+/* IMAGE ERROR HANDLING */
 function showPhotoError(image){
  image.removeAttribute("src");
- image.alt="Photo not found. Please upload Drishti.png beside index.html.";
+ image.alt="Photo not found. Please check that Drishti.png is beside index.html.";
  image.style.objectFit="contain";
  image.style.padding="20px";
- image.style.color="#f5c4e2";
 }
 
 /* RESTART */
