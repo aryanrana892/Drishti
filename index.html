@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Something Special ❤️</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Poppins:wght@300;400;500;600&family=Caveat:wght@500;600&display=swap');
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:#080610;color:white;font-family:Poppins,sans-serif;overflow-x:hidden}
+.screen{min-height:100vh;display:none;justify-content:center;align-items:center;padding:22px;position:relative;overflow:hidden;background:radial-gradient(ellipse at center,#29132e,#100b19 55%,#07060c)}
+.screen.active{display:flex;animation:fade .8s ease}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+.card{width:100%;max-width:440px;min-height:80vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:35px 23px;border:1px solid #e6a5d52c;border-radius:25px;background:linear-gradient(145deg,#201329e8,#0c0913ed);box-shadow:0 0 50px #d34bb522;position:relative;z-index:2}
+.small{font-size:11px;letter-spacing:4px;color:#e7b6d7;margin-bottom:28px}
+h1,h2{font-family:'Playfair Display',serif;line-height:1.25}
+h1{font-size:clamp(35px,9vw,48px)}h2{font-size:35px}
+.pink{color:#f5a9d7;text-shadow:0 0 18px #e65ebc,0 0 40px #e65ebc66}
+p{color:#cbbdce;font-size:14px;line-height:1.9;margin-top:18px}
+button{margin-top:30px;padding:14px 27px;border:1px solid #f0b5dd;border-radius:40px;background:linear-gradient(120deg,#f5b5dc,#bb72ae);color:#180b19;font-weight:600;font-family:Poppins;cursor:pointer;box-shadow:0 0 22px #e77cc966;transition:.3s}
+button:hover{transform:scale(1.06);box-shadow:0 0 35px #e77cc9}
+.heart{font-size:38px;margin-bottom:24px;animation:heartbeat 1.5s infinite}
+@keyframes heartbeat{50%{transform:scale(1.25);filter:drop-shadow(0 0 15px #ff5cba)}}
+.stars{position:absolute;width:4px;height:4px;border-radius:50%;background:#fff;box-shadow:0 0 12px #ffb7e8;animation:float 5s infinite ease-in-out}
+@keyframes float{50%{transform:translateY(-40px);opacity:.3}}
+.name{font-family:'Playfair Display',serif;font-size:clamp(32px,9vw,45px);color:#f6c4e5;text-shadow:0 0 12px #ee74bd,0 0 35px #e55ab8;animation:nameGlow 2s infinite alternate}
+@keyframes nameGlow{to{text-shadow:0 0 20px #ffb3e2,0 0 55px #ef66c2}}
+.line{width:100px;height:2px;background:linear-gradient(90deg,transparent,#f7a7d6,transparent);margin:23px auto;box-shadow:0 0 15px #f7a7d6}
+.typing{font-size:24px;font-family:'Caveat',cursive;color:#f6c3e4;min-height:40px}
+.chat{width:100%;display:flex;flex-direction:column;gap:13px;margin-top:30px;text-align:left}
+.bubble{background:#302039;padding:13px 16px;border-radius:16px;font-size:13px;width:fit-content;animation:slide .7s both}
+.bubble:nth-child(2){animation-delay:.7s}.bubble:nth-child(3){animation-delay:1.4s}
+.right{align-self:flex-end;background:#b879a7;color:#1a101c}
+@keyframes slide{from{opacity:0;transform:translateY(15px)}to{opacity:1;transform:translateY(0)}}
+.envelope{width:240px;height:155px;margin:40px auto 15px;position:relative;background:#d9c6d7;border-radius:8px;cursor:pointer;box-shadow:0 0 35px #d58cc455}
+.flap{position:absolute;inset:0;background:#f4e4f0;clip-path:polygon(0 0,100% 0,50% 60%);transform-origin:top;transition:transform .8s;z-index:2}
+.envelope.open .flap{transform:rotateX(180deg)}
+.seal{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:44px;height:44px;border-radius:50%;background:#a54c83;display:grid;place-items:center;z-index:3;font-size:20px}
+.letter{background:#eee2eb;color:#241a27;border-radius:8px;padding:24px 20px;margin-top:25px;box-shadow:0 10px 35px #0008}
+.letter p{color:#392b3b;font:18px/1.8 Caveat,cursive;margin:0}
+.signature{text-align:right;font:24px Caveat,cursive;color:#9b507f;margin-top:12px}
+.orbit{width:200px;height:200px;border-radius:50%;border:2px solid #e6a3da;box-shadow:0 0 25px #e36acb,inset 0 0 25px #e36acb55;margin:35px auto;display:grid;place-items:center;animation:spin 12s linear infinite}
+.orbit span{font-size:65px;animation:spin 12s linear infinite reverse}
+@keyframes spin{to{transform:rotate(360deg)}}
+.photo{width:100%;max-width:300px;height:370px;padding:8px;border:1px solid #eab7dc;background:#ffffff0c;box-shadow:0 0 35px #d66ab955;margin:25px auto}
+.photo img{width:100%;height:100%;object-fit:cover;filter:grayscale(100%)}
+.footer{margin-top:30px;font-size:10px;letter-spacing:3px;color:#a99bad}
+@media(max-width:380px){.card{padding:28px 17px}.photo{height:330px}.orbit{width:170px;height:170px}}
+</style>
+</head>
+<body>
+<div id="stars"></div>
+<section class="screen active" id="page1"><div class="card">
+<div class="small">A LITTLE SURPRISE FOR YOU</div><div class="heart">💗</div>
+<h1>Something Special<br><span class="pink">For My Princess</span> ❤️</h1><div class="line"></div>
+<p>Some surprises are not ordinary.<br>They are made to bring a beautiful smile.</p>
+<button onclick="next(2)">Let's Begin ✨</button><div class="footer">A SPECIAL MOMENT · 2027</div>
+</div></section>
+<section class="screen" id="page2"><div class="card">
+<div class="small">A MESSAGE FOR YOU</div><div class="heart">💌</div><h1 class="pink">Hey Bab ❤</h1><div class="line"></div>
+<div class="chat"><div class="bubble">Hey Bab! ✨</div><div class="bubble right">I have something special for you...</div><div class="bubble">A little New Year surprise! 💗</div></div>
+<p class="typing" id="typing"></p><button onclick="next(3)">Continue →</button><div class="footer">02 · JUST FOR YOU</div>
+</div></section>
+<section class="screen" id="page3"><div class="card">
+<div class="small">OPEN YOUR LITTLE SURPRISE</div><h2>Something is<br><span class="pink">Waiting for You</span></h2><p>There is a little message inside.</p>
+<div class="envelope" id="env" onclick="openEnvelope()"><div class="flap"></div><div class="seal">❤</div></div>
+<div class="typing">Tap to open 💌</div><div class="footer">03 · A LITTLE SECRET</div>
+</div></section>
+<section class="screen" id="page4"><div class="card">
+<div class="small">A BRAND NEW BEGINNING</div><div class="heart">🎆</div><h1>Happy New<br><span class="pink">Year 2027!</span></h1><div class="line"></div>
+<div class="letter"><p>May this new year bring you endless reasons to smile, beautiful memories, peaceful days and wonderful opportunities. May your dreams come closer and every day bring something good into your life. Keep smiling and keep shining. Wishing you happiness, success and lots of blessings!</p><div class="signature">Best wishes ♡</div></div>
+<button onclick="next(5)">A Little More →</button><div class="footer">04 · NEW YEAR WISHES</div>
+</div></section>
+<section class="screen" id="page5"><div class="card">
+<div class="small">TWO NAMES · ONE SPECIAL PAGE</div><div class="orbit"><span>💗</span></div><div class="name">Aryan</div><div style="font-size:35px;margin:12px">❤</div><div class="name">Drishti</div><div class="line"></div>
+<p>A special New Year wish,<br>with warm thoughts and good vibes.</p><button onclick="next(6)">One Last Surprise ✨</button><div class="footer">05 · A SPECIAL CONNECTION</div>
+</div></section>
+<section class="screen" id="page6"><div class="card">
+<div class="small">THE FINAL SURPRISE</div><h2 class="pink">For You, Drishti ❤</h2>
+<div class="photo"><img src="drishti.jpg" alt="Drishti's Photo"></div>
+<div class="typing">Keep Smiling, Bab! ♡</div><p>May your 2027 be filled with happiness, beautiful moments and countless reasons to smile.</p>
+<div class="name" style="font-size:27px;margin-top:20px">Aryan ❤ Drishti</div><button onclick="location.reload()">Replay Surprise ↻</button><div class="footer">MADE WITH BEST WISHES · 2027</div>
+</div></section>
+<script>
+for(let i=0;i<35;i++){let s=document.createElement('div');s.className='stars';s.style.left=Math.random()*100+'%';s.style.top=Math.random()*100+'%';s.style.animationDelay=Math.random()*5+'s';document.body.appendChild(s)}
+function next(n){document.querySelectorAll('.screen').forEach(x=>x.classList.remove('active'));document.getElementById('page'+n).classList.add('active');window.scrollTo(0,0)}
+function openEnvelope(){let env=document.getElementById('env');env.classList.add('open');setTimeout(()=>next(4),900)}
+let message="A new year, a new beginning... ✨";let i=0;
+function type(){let target=document.getElementById('typing');if(target&&i<message.length){target.innerHTML+=message.charAt(i);i++;setTimeout(type,70)}}
+type();
+</script>
+</body>
+</html>
